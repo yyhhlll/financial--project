@@ -390,22 +390,22 @@ CREATE TABLE scenario_tag (
 | A4 | Cross-row hierarchy rules may need service validation or triggers in addition to CHECK constraints. | Code Examples | If implemented only with CHECK constraints, invalid parent-child levels may slip through. |
 | A5 | springdoc-openapi 3.0.x will be compatible enough for Boot 4 after build verification. | Standard Stack | If incompatible, OpenAPI generation tasks must be deferred or replaced. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Is Java/Spring Boot accepted as the first concrete project stack?**  
    - What we know: No stack exists yet; future roadmap names Drools, Kafka, Flink, Redis, REST, GraphQL, Elasticsearch, and vector stores. [VERIFIED: `.planning/PROJECT.md`]  
    - What's unclear: User has not locked Java/Spring as the app stack. [VERIFIED: no stack docs]  
-   - Recommendation: Planner should proceed with Java/Spring as a MEDIUM-confidence recommendation and flag it for confirmation before execution. [ASSUMED]
+   - Resolution: Proceed with Java/Spring Boot as the Phase 1 planning stack. Execution may still document environment gaps, but plans are not blocked on further stack confirmation. [RESOLVED: plan-phase 2026-05-11]
 
 2. **Does Phase 1 require a user-facing admin UI or just APIs/fixtures?**  
    - What we know: Phase 1 needs basic CRUD/validation for foundational records; full workbench/dashboard is deferred. [VERIFIED: D-15/D-16]  
    - What's unclear: Stakeholder demo expectations are not specified. [VERIFIED: `01-CONTEXT.md`]  
-   - Recommendation: Prefer backend/domain contracts plus OpenAPI and seed fixtures; add minimal UI only if required by UAT. [ASSUMED]
+   - Resolution: Phase 1 is backend/domain contracts, fixtures, and optional API contracts only. No admin UI is required in Phase 1. [RESOLVED: plan-phase 2026-05-11]
 
 3. **What exact ID formats should be used?**  
    - What we know: `atom_id` is immutable and scenario tags need stable IDs. [VERIFIED: D-03/D-14]  
    - What's unclear: Prefix scheme such as `BK-YYYY-NNNNNN`, source IDs, and scenario tag code naming are discretionary. [VERIFIED: `01-CONTEXT.md`]  
-   - Recommendation: Define readable prefixes in Phase 1 but make uniqueness/immutability the hard requirement. [ASSUMED]
+   - Resolution: Plans should define readable prefixes for fixtures/examples, but the hard requirement is stable uniqueness/immutability; exact enterprise ID governance can evolve later. [RESOLVED: plan-phase 2026-05-11]
 
 ## Environment Availability
 

@@ -30,10 +30,11 @@ v1.0 先建立可信知识底座：数据契约、流程场景模型、原子知
   2. 系统可以校验并保存符合十七字段 JSON 契约的原子知识。
   3. 用户可以维护五级流程模型，并把场景标签唯一锚定到第三级“场景流程”。
   4. 任一知识或结论都具备来源、条款、版本和权限约束的追溯字段。
-**Plans**: 4 plans
+**Plans**: 5 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Wave 0 Spring Boot scaffold, shared contracts, fixtures, environment evidence
+- [ ] 01-00-PLAN.md — Wave 0 repo-local sample fixtures from external data
+- [ ] 01-01-PLAN.md — Wave 0 Spring Boot scaffold, shared enum contracts, environment evidence
 - [ ] 01-02-PLAN.md — Knowledge source registry and canonical 17-field atom validation
 - [ ] 01-03-PLAN.md — Seven-type catalog, five-level process hierarchy, scenario tag anchors
 - [ ] 01-04-PLAN.md — Traceability read model, legal-level RBAC policy, audit primitives
