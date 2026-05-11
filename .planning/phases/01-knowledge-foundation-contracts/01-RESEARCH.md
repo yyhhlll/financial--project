@@ -92,6 +92,23 @@ The highest planning risk is treating the 17-field core JSON as “just a JSON b
 - Existing stack/conventions/architecture docs are placeholders, so Phase 1 may establish first concrete implementation conventions. [VERIFIED: `AGENTS.md`; VERIFIED: `.planning/PROJECT.md`]
 - Project constraints include traceability to `atom_id`, `source_document`, `article_reference`, `legal_level`, original text, and version history; high-legal-level changes require human review/multi-level approval and audit records. [VERIFIED: `AGENTS.md`; VERIFIED: `.planning/PROJECT.md`]
 
+## Available Seed / Sample Data
+
+The path `/Users/yyhhl/Desktop/code/financial-ex/data` is available as an external input data source for Phase 1 planning. [VERIFIED: user message 2026-05-11; VERIFIED: shell listing 2026-05-11] It contains `raw/` source documents and `processed/` generated artifacts, including 25 `.docx` raw source documents, 14 `.json` files, 12 `.xlsx` files, 2 `.cypher` files, and 1 `.csv` file. [VERIFIED: shell file count 2026-05-11]
+
+Key reusable artifacts for Phase 1 planning:
+
+| Path | Observed Contents | Phase 1 Use |
+|------|-------------------|-------------|
+| `/Users/yyhhl/Desktop/code/financial-ex/data/raw/` | Bank/payment/account-management source documents such as PBOC notices, account-management rules, payment-settlement rules, and prompt docs. [VERIFIED: shell listing 2026-05-11] | Use as seed `knowledge_source` examples and source-registry fixture names; do not implement document slicing/NLP in Phase 1. [VERIFIED: deferred Phase 2 scope] |
+| `processed/legal_atoms_evaluated_final.csv` | CSV columns include the 17 atom fields plus `reconstructed_text`, `bert_score`, and `final_status`; sample rows use values such as `atom_id`, `rule_type`, `legal_level`, `article_reference`, `who`, `how`, `when`, `what`, `source_document`, `business_categories`, and `related_scenarios`. [VERIFIED: CSV header/sample read 2026-05-11] | Use as contract-test fixtures and migration seed candidates after mapping legacy values like `OBL_MANDATORY` and `L3_DEPT_RULE` into Phase 1 canonical catalog/legal levels. [ASSUMED; VERIFIED: D-07/D-09] |
+| `processed/business_taxonomy_catalog.json` | JSON contains `metadata`, 85 `entries`, and 336 `scenes`; sample `scene_key` format is `BIZ-01-01-SCENE-01`. [VERIFIED: JSON inspection 2026-05-11] | Use as candidate business-category and scenario-tag seed data, but validate that scenes map to level-3 `SCENARIO_PROCESS` before accepting. [VERIFIED: ORG-02; ASSUMED] |
+| `processed/business_taxonomy_graph.json` | JSON contains 3,288 nodes and 6,428 edges. [VERIFIED: JSON inspection 2026-05-11] | Treat as future Phase 3 graph reference only; Phase 1 may use node IDs/names to derive process/scenario seed fixtures but must not implement graph edges. [VERIFIED: deferred Phase 3 scope] |
+| `processed/reference_rule_compliance_report.json` and `processed/sample_two_doc_compliance_report.json` | Compliance report JSONs expose `overall_status`, `summary`, and `results`; one inspected report is `PASS` and another is `FAIL`. [VERIFIED: JSON inspection 2026-05-11] | Use as examples for validation-output shape only if the planner wants contract-test fixtures; full compliance checking is later-scope. [VERIFIED: deferred Phase 4 scope; ASSUMED] |
+| `processed/phase1_entities_checkpoint.xlsx` | XLSX exists but detailed parsing was not available because `openpyxl` is not installed in this environment. [VERIFIED: shell/Python audit 2026-05-11] | Planner should inspect with spreadsheet tooling before execution; likely a useful Phase 1 seed/entity checkpoint. [ASSUMED] |
+
+Planning implication: add a Wave 0 task to copy or reference a **small, sanitized fixture subset** from `/Users/yyhhl/Desktop/code/financial-ex/data` into this project’s test resources, rather than coupling tests directly to an absolute external path. [ASSUMED] The fixture subset should include at least one source document name, one valid atom row, one ambiguous/invalid atom row if available, one taxonomy scene, and one compliance-report example. [ASSUMED]
+
 ## Standard Stack
 
 ### Core
@@ -443,6 +460,7 @@ CREATE TABLE scenario_tag (
 - [ ] `pom.xml` and Maven Wrapper — Spring Boot 4.0.6 app scaffold. [VERIFIED: repo has no app code]
 - [ ] `src/main/resources/schemas/knowledge-atom-core.schema.json` — machine-readable 17-field schema. [VERIFIED: MOD-04]
 - [ ] `src/main/resources/db/migration/V001__knowledge_foundation_schema.sql` — source/catalog/process/scenario/atom metadata tables. [VERIFIED: MOD-01/MOD-04/MOD-05/ORG-01/ORG-02]
+- [ ] `src/test/resources/fixtures/phase1/` — curated fixture subset from `/Users/yyhhl/Desktop/code/financial-ex/data`, especially `legal_atoms_evaluated_final.csv` and `business_taxonomy_catalog.json`. [VERIFIED: user-provided path; VERIFIED: seed data inspection 2026-05-11]
 - [ ] `src/test/java/.../KnowledgeAtomCoreValidationTest.java` — JSON Schema + Bean Validation behavior. [ASSUMED]
 - [ ] `src/test/java/.../ScenarioTagAnchorTest.java` — level-3 anchor invariant. [ASSUMED]
 - [ ] `src/test/java/.../LegalLevelAuthorizationPolicyTest.java` — RBAC/legal-level matrix. [ASSUMED]
@@ -480,6 +498,7 @@ CREATE TABLE scenario_tag (
 - `.planning/STATE.md` — current project state and 7-vs-11 type concern. [VERIFIED]
 - `.planning/PROJECT.md` and `AGENTS.md` — project context, constraints, source PPT, and GSD workflow directives. [VERIFIED]
 - `银行知识工程实施方案V3.0.pptx` extracted via local PPTX XML read — slides 4-9, 14-22, 27-34. [VERIFIED]
+- `/Users/yyhhl/Desktop/code/financial-ex/data` — external seed/sample data path supplied by user; inspected raw/processed file inventory and representative CSV/JSON artifacts. [VERIFIED]
 
 ### Official Documentation (HIGH confidence)
 - Spring Boot 4.0.6 System Requirements — Java/build support and stable version list: https://docs.spring.io/spring-boot/system-requirements.html [CITED]
