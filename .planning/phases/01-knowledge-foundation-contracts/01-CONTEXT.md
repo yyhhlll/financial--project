@@ -57,6 +57,7 @@ This phase does **not** implement the full ingestion pipeline, NLP extraction, g
 **Downstream agents MUST read these before planning or implementing.**
 
 ### Source requirements
+- `/Users/yyhhl/Desktop/code/financial-ex/data` — User-provided reusable data source from the related `financial-ex` project. Raw docs include banking/regulatory `.docx` files; processed data includes atom CSV/XLSX, business taxonomy JSON/XLSX, graph JSON/Cypher, rule KG, compliance recall reports. Phase 1 planning may use these as sample/seed data and schema references, especially `processed/legal_atoms_evaluated_final.csv`, `processed/business_taxonomy_catalog.json`, `processed/business_taxonomy_graph.json`, and `processed/reference_rule_kg.json`.
 - `银行知识工程实施方案V3.0.pptx` — Primary requirements deck supplied by the user; defines knowledge modeling, organization, application, evaluation, metrics, and technology references.
 - `.planning/PROJECT.md` — Project vision, core value, constraints, out-of-scope boundaries, and key decisions derived from the PPT.
 - `.planning/REQUIREMENTS.md` — Atomic v1 requirements and Phase 1 mappings: MOD-01, MOD-04, MOD-05, ORG-01, ORG-02, NFR-03, NFR-04.
@@ -76,6 +77,7 @@ This phase does **not** implement the full ingestion pipeline, NLP extraction, g
 
 ### Reusable Assets
 - No application code exists yet. This is a greenfield project initialized from a requirements deck.
+- `/Users/yyhhl/Desktop/code/financial-ex/data` is available as a seed/sample data corpus. Notable files observed: `raw/*.docx` regulatory/account-management documents; `processed/legal_atoms_evaluated_final.csv` with columns matching the 17-field atom model plus evaluation fields; `processed/business_taxonomy_catalog.json` with `entries` and `scenes`; `processed/business_taxonomy_graph.json` with `nodes` and `edges`; `processed/reference_rule_kg.json` with rule nodes/edges.
 - Existing GSD planning artifacts are reusable as requirements anchors: `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md`, `.planning/STATE.md`.
 
 ### Established Patterns
@@ -89,6 +91,8 @@ This phase does **not** implement the full ingestion pipeline, NLP extraction, g
 
 <specifics>
 ## Specific Ideas
+
+- User explicitly said data can be used from `/Users/yyhhl/Desktop/code/financial-ex/data`; downstream planning should treat it as available sample/seed data, not as a production dependency unless copied/imported deliberately.
 
 - Preserve the PPT language and conceptual model in the first implementation so downstream stakeholders can map system entities back to the source deck.
 - Treat `related_scenarios` as a strategic design decision, not a generic tag: it must point to level-3 scenario processes.
