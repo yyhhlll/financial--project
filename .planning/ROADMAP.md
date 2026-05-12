@@ -37,7 +37,7 @@ Plans:
 - [x] 01-01-PLAN.md — Wave 0 Spring Boot scaffold, shared enum contracts, environment evidence
 - [x] 01-02-PLAN.md — Knowledge source registry and canonical 17-field atom validation
 - [x] 01-03-PLAN.md — Seven-type catalog, five-level process hierarchy, scenario tag anchors
-- [ ] 01-04-PLAN.md — Traceability read model, legal-level RBAC policy, audit primitives
+- [x] 01-04-PLAN.md — Traceability read model, legal-level RBAC policy, audit primitives
 
 ### Phase 2: Modeling Pipeline
 **Goal**: 把原始银行知识文档转化为可复核、可入库的结构化原子知识草案。
