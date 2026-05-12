@@ -14,17 +14,18 @@
 
 ### Validated
 
-(None yet — ship to validate)
+- **Phase 1 (Knowledge Foundation & Contracts, completed 2026-05-12):**
+  - 知识来源登记契约已建立，包含来源类型、引用、版本、生效日期、权威层级与正式来源校验。
+  - 十七字段原子知识核心契约已建立，包含 JSON Schema、Java 不可变记录、独立验证器和数据库约束。
+  - 七类核心知识类型已通过版本化目录建模，并保留别名/子类型扩展路径以处理“7 类 vs 11 类”的后续演进。
+  - 五级流程模型与场景标签锚定已建立；场景标签只能绑定第三级 `SCENARIO_PROCESS`。
+  - 追溯与治理原语已建立：原子知识版本封套、可追溯读模型、legal-level 写入决策矩阵和审计归因事件。
+  - 每个 Phase 1 模块均有独立输入/输出契约测试面：source、atom、catalog、process、scenario、traceability、authorization、audit。
 
 ### Active
 
-- [ ] 导入银行监管制度、内部制度、操作手册、专家经验、历史案例等来源文档，并保留来源、版本、生效时间与权威层级。
 - [ ] 将原始文档按章节、条款、逻辑单元切片，形成可追溯的待建模片段。
 - [ ] 从文档片段中抽取 4W1H 要素：Who、What、How、When、Where。
-- [ ] 将原子知识标准化为十七字段 JSON，包含 rule_type、legal_level、source_document、article_reference、business_categories、related_scenarios、parameters、is_ambiguous 等字段。
-- [ ] 支持禁止类、义务类、授权类、限制类、程序类、披露类、处罚类等核心知识类型分类。
-- [ ] 建立银行五级流程建模体系：价值链、业务领域、场景流程、流程环节、流程步骤。
-- [ ] 将场景标签锚定在第三级“场景流程”，并支持一个原子知识关联一个或多个业务场景。
 - [ ] 建立三维标签体系：业务流程标签、业务实体/对象标签、知识维度/属性标签。
 - [ ] 建立知识图谱关系，包括流程关系、逻辑/构成关系、依赖关系、冲突/约束关系。
 - [ ] 基于 related_scenarios 与图谱关系动态组装场景知识包。
@@ -89,10 +90,10 @@
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | 使用 PPT《银行知识工程实施方案V3.0》作为初始需求源 | 用户明确说明项目里的 PPT 就是需求文档 | — Pending |
-| 用“原子知识 + 4W1H + 十七字段 JSON”作为核心数据模型 | PPT 多处将其作为建模、组织、应用的基础 | — Pending |
-| 将场景标签锚定在第三级“场景流程” | PPT 说明该层级兼具业务目标完整性、流程独立性和应用映射自然性 | — Pending |
+| 用“原子知识 + 4W1H + 十七字段 JSON”作为核心数据模型 | PPT 多处将其作为建模、组织、应用的基础 | Validated in Phase 1 |
+| 将场景标签锚定在第三级“场景流程” | PPT 说明该层级兼具业务目标完整性、流程独立性和应用映射自然性 | Validated in Phase 1 |
 | 采用图谱关系和权重共同驱动组装、排序、冲突仲裁 | 需要同时保障语义组织、权威性、解释性与动态优化 | — Pending |
-| 高风险/冲突/存疑场景保留人工复核和多级审批 | 银行业务合规责任不能完全交给自动化系统 | — Pending |
+| 高风险/冲突/存疑场景保留人工复核和多级审批 | 银行业务合规责任不能完全交给自动化系统 | Phase 1 validated policy/audit primitives; workflow execution remains Phase 4 |
 | 初始规划跳过外部研究，直接以 PPT 需求建档 | PPT 已包含完整业务框架、技术组件、指标和闭环机制 | — Pending |
 
 ## Evolution
@@ -113,4 +114,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-11 after initialization from 银行知识工程实施方案V3.0.pptx*
+*Last updated: 2026-05-12 after Phase 1 verification*

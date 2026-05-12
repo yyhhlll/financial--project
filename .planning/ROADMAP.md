@@ -10,7 +10,7 @@ v1.0 先建立可信知识底座：数据契约、流程场景模型、原子知
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Knowledge Foundation & Contracts** - 建立知识源、原子知识数据模型、知识类型、五级流程和治理约束的基础契约。
+- [x] **Phase 1: Knowledge Foundation & Contracts** - 建立知识源、原子知识数据模型、知识类型、五级流程和治理约束的基础契约。Completed 2026-05-12.
 - [ ] **Phase 2: Modeling Pipeline** - 实现文档切片、4W1H 抽取、十七字段结构化表达和七步流水线状态。
 - [ ] **Phase 3: Scenario Graph & Knowledge Packages** - 建立多维标签、图谱关系、权重和场景知识包动态组装能力。
 - [ ] **Phase 4: Conflict Governance & Review** - 实现三重冲突检测、人工复核、多级审批、版本与审计闭环。
@@ -166,7 +166,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Knowledge Foundation & Contracts | 0/4 | Not started | - |
+| 1. Knowledge Foundation & Contracts | 5/5 | Complete | 2026-05-12 |
 | 2. Modeling Pipeline | 0/4 | Not started | - |
 | 3. Scenario Graph & Knowledge Packages | 0/4 | Not started | - |
 | 4. Conflict Governance & Review | 0/4 | Not started | - |

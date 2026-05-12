@@ -9,18 +9,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Knowledge Modeling
 
-- [ ] **MOD-01**: 用户可以导入监管制度、内部制度、操作手册、专家经验、历史案例等知识源，并记录来源类型、来源引用、版本、生效日期和权威层级。
+- [x] **MOD-01**: 用户可以导入监管制度、内部制度、操作手册、专家经验、历史案例等知识源，并记录来源类型、来源引用、版本、生效日期和权威层级。
 - [ ] **MOD-02**: 系统可以按章节、条款或逻辑单元将原始文档切片，保留每个片段与原文位置的可追溯关系。
 - [ ] **MOD-03**: 系统可以从文档片段中抽取 Who、What、How、When、Where 五类 4W1H 核心要素。
-- [ ] **MOD-04**: 系统可以将原子知识保存为十七字段 JSON，并校验必填字段、字段类型和来源追溯信息。
-- [ ] **MOD-05**: 系统可以将原子知识归类为禁止类、义务类、授权类、限制类、程序类、披露类、处罚类等核心知识类型之一。
+- [x] **MOD-04**: 系统可以将原子知识保存为十七字段 JSON，并校验必填字段、字段类型和来源追溯信息。
+- [x] **MOD-05**: 系统可以将原子知识归类为禁止类、义务类、授权类、限制类、程序类、披露类、处罚类等核心知识类型之一。
 - [ ] **MOD-06**: 用户可以查看文档上传、切片、要素提取、结构化表达、属性设置、冲突检查、人工复核入库七步流水线状态。
 - [ ] **MOD-07**: 系统可以将知识新增、修改、删除统一记录为版本化变更，并保留 atom_id 的历史演进轨迹。
 
 ### Knowledge Organization
 
-- [ ] **ORG-01**: 用户可以维护银行五级流程模型：价值链、业务领域、场景流程、流程环节、流程步骤。
-- [ ] **ORG-02**: 系统可以将场景标签固定锚定到第三级“场景流程”，并确保场景标签具备唯一标识。
+- [x] **ORG-01**: 用户可以维护银行五级流程模型：价值链、业务领域、场景流程、流程环节、流程步骤。
+- [x] **ORG-02**: 系统可以将场景标签固定锚定到第三级“场景流程”，并确保场景标签具备唯一标识。
 - [ ] **ORG-03**: 用户可以为原子知识设置业务流程标签、业务实体/对象标签、知识维度/属性标签。
 - [ ] **ORG-04**: 系统支持一个原子知识关联一个或多个 related_scenarios，以便复用于多个业务场景。
 - [ ] **ORG-05**: 系统可以建立流程关系、逻辑/构成关系、依赖关系、冲突/约束关系四类核心图谱边。
@@ -78,8 +78,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **NFR-01**: 知识问答接口平均响应时间必须不高于 500ms，关键服务 P99 延迟必须不高于 500ms。
 - [ ] **NFR-02**: 系统架构必须支持多用户并发查询和水平扩展。
-- [ ] **NFR-03**: 问答、审核、编排结论必须可解释、可追溯到原子知识、来源文档、条款引用和版本记录。
-- [ ] **NFR-04**: 高 legal_level 知识的修改权限必须通过 RBAC 与多级审批控制。
+- [x] **NFR-03**: 问答、审核、编排结论必须可解释、可追溯到原子知识、来源文档、条款引用和版本记录。
+- [x] **NFR-04**: 高 legal_level 知识的修改权限必须通过 RBAC 与多级审批控制。
 - [ ] **NFR-05**: 系统必须提供运行监控、指标预警和模型/规则效果波动检测能力。
 
 ## v2 Requirements
@@ -111,15 +111,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MOD-01 | Phase 1 | Pending |
+| MOD-01 | Phase 1 | Complete |
 | MOD-02 | Phase 2 | Pending |
 | MOD-03 | Phase 2 | Pending |
-| MOD-04 | Phase 1 | Pending |
-| MOD-05 | Phase 1 | Pending |
+| MOD-04 | Phase 1 | Complete |
+| MOD-05 | Phase 1 | Complete |
 | MOD-06 | Phase 2 | Pending |
 | MOD-07 | Phase 4 | Pending |
-| ORG-01 | Phase 1 | Pending |
-| ORG-02 | Phase 1 | Pending |
+| ORG-01 | Phase 1 | Complete |
+| ORG-02 | Phase 1 | Complete |
 | ORG-03 | Phase 3 | Pending |
 | ORG-04 | Phase 3 | Pending |
 | ORG-05 | Phase 3 | Pending |
@@ -159,8 +159,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EVAL-06 | Phase 8 | Pending |
 | NFR-01 | Phase 5 | Pending |
 | NFR-02 | Phase 5 | Pending |
-| NFR-03 | Phase 1 | Pending |
-| NFR-04 | Phase 1 | Pending |
+| NFR-03 | Phase 1 | Complete |
+| NFR-04 | Phase 1 | Complete |
 | NFR-05 | Phase 7 | Pending |
 
 **Coverage:**
