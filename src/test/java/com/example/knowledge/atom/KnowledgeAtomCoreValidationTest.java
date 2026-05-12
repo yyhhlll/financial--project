@@ -38,6 +38,37 @@ class KnowledgeAtomCoreValidationTest {
     }
 
     @Test
+    void persistenceValidationCombinesJsonSchemaBeanValidationAndAmbiguityRules() {
+        Map<String, Object> atomJson = validAtom();
+        KnowledgeAtomCore atomCore = validAtomCore();
+
+        assertTrue(validator.validateForPersistence(atomJson, atomCore).isEmpty());
+
+        KnowledgeAtomCore invalidBean = new KnowledgeAtomCore(
+                " ",
+                atomCore.ruleType(),
+                atomCore.legalLevel(),
+                atomCore.articleReference(),
+                atomCore.who(),
+                atomCore.how(),
+                atomCore.when(),
+                atomCore.what(),
+                atomCore.contentOriginal(),
+                atomCore.isAmbiguous(),
+                atomCore.reviewReason(),
+                atomCore.sourceDocument(),
+                atomCore.specificClause(),
+                atomCore.businessCategories(),
+                atomCore.relatedScenarios(),
+                atomCore.parameters(),
+                atomCore.where()
+        );
+
+        assertTrue(validator.validateForPersistence(atomJson, invalidBean).stream()
+                .anyMatch(error -> error.contains("bean validation violation")));
+    }
+
+    @Test
     void silentBlankFourWOneHFieldsFailUnlessExplicitlyAmbiguousWithReason() {
         for (String field : List.of("who", "how", "when", "what", "where")) {
             Map<String, Object> atom = validAtom();
@@ -72,5 +103,27 @@ class KnowledgeAtomCoreValidationTest {
         atom.put("parameters", Map.of("account_type", "I类户"));
         atom.put("where", "同一法人银行内");
         return atom;
+    }
+
+    private static KnowledgeAtomCore validAtomCore() {
+        return new KnowledgeAtomCore(
+                "YZ-PSM-OBL-00001",
+                com.example.knowledge.common.RuleTypeCode.OBLIGATION,
+                com.example.knowledge.common.LegalLevel.LEVEL_3_OPERATING_MANUAL,
+                "一、（一）第一段",
+                UnknownableText.known("银行业金融机构（银行）"),
+                UnknownableText.known("仅允许开立一个"),
+                UnknownableText.known("自2016年12月1日起"),
+                UnknownableText.known("同一个人开立的I类银行结算账户"),
+                "自2016年12月1日起，银行业金融机构为个人开立银行结算账户的，同一个人在同一家银行只能开立一个I类户。",
+                false,
+                "",
+                "中国人民银行关于加强支付结算管理防范电信网络新型违法犯罪有关事项的通知（银发〔2016〕261号）",
+                "",
+                List.of("支付结算", "账户管理", "反电信诈骗"),
+                List.of("个人账户开立", "账户分类管理"),
+                Map.of("account_type", "I类户"),
+                UnknownableText.known("同一法人银行内")
+        );
     }
 }
