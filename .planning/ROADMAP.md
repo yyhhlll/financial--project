@@ -34,7 +34,7 @@ v1.0 先建立可信知识底座：数据契约、流程场景模型、原子知
 
 Plans:
 - [x] 01-00-PLAN.md — Wave 0 repo-local sample fixtures from external data
-- [ ] 01-01-PLAN.md — Wave 0 Spring Boot scaffold, shared enum contracts, environment evidence
+- [x] 01-01-PLAN.md — Wave 0 Spring Boot scaffold, shared enum contracts, environment evidence
 - [ ] 01-02-PLAN.md — Knowledge source registry and canonical 17-field atom validation
 - [ ] 01-03-PLAN.md — Seven-type catalog, five-level process hierarchy, scenario tag anchors
 - [ ] 01-04-PLAN.md — Traceability read model, legal-level RBAC policy, audit primitives
