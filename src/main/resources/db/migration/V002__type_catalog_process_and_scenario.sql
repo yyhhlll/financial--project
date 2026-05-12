@@ -37,3 +37,14 @@ CREATE TABLE process_node (
     UNIQUE(parent_id, stable_code),
     CHECK ((parent_id IS NOT NULL) OR level = 'VALUE_CHAIN')
 );
+
+CREATE TABLE scenario_tag (
+    tag_id text PRIMARY KEY,
+    scenario_process_id text NOT NULL REFERENCES process_node(node_id),
+    stable_code text NOT NULL UNIQUE,
+    name_zh text NOT NULL,
+    description text,
+    active boolean NOT NULL DEFAULT true,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
