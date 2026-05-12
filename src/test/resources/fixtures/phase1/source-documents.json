@@ -1,0 +1,36 @@
+{
+  "provenance": "/Users/yyhhl/Desktop/code/financial-ex/data",
+  "repo_local_only": true,
+  "documents": [
+    {
+      "sourceDocument": "1.中国人民银行关于加强支付结算管理防范电信网络新型违法犯罪有关事项的通知（2016）261号.docx",
+      "sourceType": "REGULATION",
+      "copied": false,
+      "note": "Raw document content is not copied; filename only for source registry tests."
+    },
+    {
+      "sourceDocument": "业务分类体系.docx",
+      "sourceType": "REGULATION",
+      "copied": false,
+      "note": "Raw document content is not copied; filename only for source registry tests."
+    },
+    {
+      "sourceDocument": "中华人民共和国票据法(1).docx",
+      "sourceType": "REGULATION",
+      "copied": false,
+      "note": "Raw document content is not copied; filename only for source registry tests."
+    },
+    {
+      "sourceDocument": "中国人民银行 国家宗教事务局关于宗教活动场所和宗教院校开立单位银行结算账户有关事项的通知(银发〔2011〕119号).docx",
+      "sourceType": "REGULATION",
+      "copied": false,
+      "note": "Raw document content is not copied; filename only for source registry tests."
+    },
+    {
+      "sourceDocument": "中国人民银行 国家宗教事务局关于进一步明确宗教活动场所和宗教院校开立单位银行结算账户有关事项的通知(银发〔2014〕397号).docx",
+      "sourceType": "REGULATION",
+      "copied": false,
+      "note": "Raw document content is not copied; filename only for source registry tests."
+    }
+  ]
+}

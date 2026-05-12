@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "BOARD::业务管理类",
+      "type": "board",
+      "name": "业务管理类"
+    },
+    {
+      "id": "CATEGORY::业务管理类::一、账户管理",
+      "type": "category",
+      "name": "一、账户管理",
+      "section": "业务管理类"
+    },
+    {
+      "id": "MODULE::BIZ-01-01",
+      "type": "module",
+      "name": "账户开立",
+      "code": "BIZ-01-01",
+      "label_path": "业务管理类 > 一、账户管理 > 账户开立",
+      "projects_text": "个人账户开立；对公账户开立（基本户/一般户/临时户/专用户）；同业账户开立；非居民账户开立",
+      "remark": "账户生命周期起点，涉及客户身份识别、开户资料审核"
+    },
+    {
+      "id": "MODULE::BIZ-01-02",
+      "type": "module",
+      "name": "账户变更",
+      "code": "BIZ-01-02",
+      "label_path": "业务管理类 > 一、账户管理 > 账户变更",
+      "projects_text": "账户信息变更；账户类型变更；预留印鉴变更；授权变更",
+      "remark": "账户要素发生变化时触发"
+    },
+    {
+      "id": "MODULE::BIZ-01-03",
+      "type": "module",
+      "name": "账户销户",
+      "code": "BIZ-01-03",
+      "label_path": "业务管理类 > 一、账户管理 > 账户销户",
+      "projects_text": "主动销户；强制销户；不动账户清理；账户注销归档",
+      "remark": "账户生命周期终止管理"
+    },
+    {
+      "id": "MODULE::BIZ-01-04",
+      "type": "module",
+      "name": "账户报备",
+      "code": "BIZ-01-04",
+      "label_path": "业务管理类 > 一、账户管理 > 账户报备",
+      "projects_text": "基本存款账户报备；一般存款账户备案；账户年检；账户信息报送监管",
+      "remark": "合规义务，对公账户须向人行报备"
+    },
+    {
+      "id": "MODULE::BIZ-01-05",
+      "type": "module",
+      "name": "账户尽调",
+      "code": "BIZ-01-05",
+      "label_path": "业务管理类 > 一、账户管理 > 账户尽调",
+      "projects_text": "账户开立尽职调查；账户定期审查；高风险账户尽调；受益所有人核查",
+      "remark": "KYC核心环节，贯穿账户全生命周期"
+    },
+    {
+      "id": "MODULE::BIZ-01-06",
+      "type": "module",
+      "name": "账户档案",
+      "code": "BIZ-01-06",
+      "label_path": "业务管理类 > 一、账户管理 > 账户档案",
+      "projects_text": "开户资料归档；档案调阅管理；电子档案管理；档案销毁管理",
+      "remark": "账户原始凭证的保管与查阅管理"
+    }
+  ],
+  "edges": [
+    {
+      "source": "BOARD::业务管理类",
+      "target": "CATEGORY::业务管理类::一、账户管理",
+      "type": "HAS_CATEGORY"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-01",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-02",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-03",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-04",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-05",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-06",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-07",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "CATEGORY::业务管理类::一、账户管理",
+      "target": "MODULE::BIZ-01-08",
+      "type": "HAS_MODULE"
+    },
+    {
+      "source": "BOARD::业务管理类",
+      "target": "CATEGORY::业务管理类::二、支付结算",
+      "type": "HAS_CATEGORY"
+    }
+  ],
+  "fixture_note": "small inert graph excerpt"
+}

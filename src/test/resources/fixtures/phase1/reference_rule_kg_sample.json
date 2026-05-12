@@ -1,0 +1,82 @@
+{
+  "nodes": [
+    {
+      "type": "ReferenceRule",
+      "id": "REF-001",
+      "name": "转账支票正面出票日期与核心日期(集中作业报文上送)比较小于等于10日为通过",
+      "check_type": "ISSUE_DATE_WITHIN_10_DAYS",
+      "entities": "[\"转账支票\", \"支票\", \"票据\", \"出票日期\", \"核心日期\", \"提示付款\", \"出票人\", \"持票人\", \"付款人\", \"中国人民银行\"]"
+    },
+    {
+      "type": "ReferenceRule",
+      "id": "REF-002",
+      "name": "转账支票正面的出票日期校验是否合规\n规则：壹月贰月前零字必写，叁月至玖月前零字可写可不写。拾月至拾贰月必须写成壹拾月、壹拾壹月、壹拾贰月(前面多写了“零”字也认可，如零壹拾月)。 壹日至玖日前零字必写，拾日至拾玖日必须写成壹拾日及壹拾x日(前面多写了“零”字也认可，如零壹拾伍日，下同)，贰拾日至贰拾玖日必须写成贰拾日及贰拾x日，叁拾日至叁拾壹日必须写成叁拾日及叁拾壹日。",
+      "check_type": "ISSUE_DATE_IN_CHINESE_UPPERCASE",
+      "entities": "[\"转账支票\", \"支票\", \"票据\", \"出票日期\", \"金额\", \"签章\", \"出票人\", \"付款人\"]"
+    },
+    {
+      "type": "ReferenceRule",
+      "id": "REF-003",
+      "name": "转账支票正面的小写金额需要有单位符号，且需要为￥符号",
+      "check_type": "LOWER_AMOUNT_HAS_RMB_SYMBOL",
+      "entities": "[\"转账支票\", \"支票\", \"小写金额\", \"金额\"]"
+    },
+    {
+      "type": "ReferenceRule",
+      "id": "REF-004",
+      "name": "支票大写金额=支票小写金额",
+      "check_type": "UPPER_AMOUNT_EQUALS_LOWER_AMOUNT",
+      "entities": "[\"支票\", \"票据\", \"小写金额\", \"大写金额\", \"金额\"]"
+    },
+    {
+      "type": "ReferenceRule",
+      "id": "REF-005",
+      "name": "支票金额不能为空",
+      "check_type": "AMOUNT_IS_REQUIRED",
+      "entities": "[\"支票\", \"出票日期\", \"金额\", \"签章\", \"出票人\", \"付款人\"]"
+    }
+  ],
+  "edges": [
+    {
+      "source": "REF-001",
+      "target": "中华人民共和国票据法:第九十二条:BLOCK",
+      "type": "SUPPORTED_BY"
+    },
+    {
+      "source": "中华人民共和国票据法:第九十二条:BLOCK",
+      "target": "DOC:中华人民共和国票据法",
+      "type": "FROM_DOCUMENT"
+    },
+    {
+      "source": "REF-001",
+      "target": "YZ-NIL-OBL-00310",
+      "type": "LINKS_TO_ATOM"
+    },
+    {
+      "source": "中华人民共和国票据法:第九十二条:BLOCK",
+      "target": "YZ-NIL-OBL-00310",
+      "type": "YIELDS_ATOM"
+    },
+    {
+      "source": "REF-001",
+      "target": "YZ-NIL-EVT-00311",
+      "type": "LINKS_TO_ATOM"
+    },
+    {
+      "source": "中华人民共和国票据法:第九十二条:BLOCK",
+      "target": "YZ-NIL-EVT-00311",
+      "type": "YIELDS_ATOM"
+    },
+    {
+      "source": "REF-001",
+      "target": "YZ-NIL-OBL-00313",
+      "type": "LINKS_TO_ATOM"
+    },
+    {
+      "source": "中华人民共和国票据法:第九十二条:BLOCK",
+      "target": "YZ-NIL-OBL-00313",
+      "type": "YIELDS_ATOM"
+    }
+  ],
+  "fixture_note": "small inert rule KG excerpt"
+}
