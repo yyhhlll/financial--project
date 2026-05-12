@@ -47,13 +47,15 @@ Plans:
   1. 用户上传文档后可以看到切片结果及其原文位置。
   2. 系统能为每个片段生成 4W1H 初始抽取结果。
   3. 用户可以查看七步流水线中每条知识的当前状态、输出物和下一步动作。
-**Plans**: 4 plans
+**Plans**: 6 plans
 
 Plans:
-- [ ] 02-01: 实现文档上传、解析、章节/条款切片与来源回链
-- [ ] 02-02: 实现 4W1H 要素抽取与低置信度标记
-- [ ] 02-03: 将抽取结果填充到原子知识草案并进入属性设置阶段
-- [ ] 02-04: 构建七步流水线状态机、队列和操作视图
+- [ ] 02-00-PLAN.md — Wave 1 setup: fixtures, env evidence, secret-ignore, POI dependency, shared common contracts, 4W1H schema
+- [ ] 02-01-PLAN.md — Wave 2: document intake/import and parser boundary for `.docx`/`.xlsx`
+- [ ] 02-02-PLAN.md — Wave 2: standalone source-linked DOCX/XLSX slicing module
+- [ ] 02-03-PLAN.md — Wave 3: standalone 4W1H extraction, DeepSeek provider abstraction, strict schema, fallback/error evidence
+- [ ] 02-04-PLAN.md — Wave 4: AtomDraft builder around Phase 1 `KnowledgeAtomCore` without modifying the 17-field core
+- [ ] 02-05-PLAN.md — Wave 4: seven-step pipeline read model/API contract with first four real states and later three `PENDING_FUTURE_PHASE`
 
 ### Phase 3: Scenario Graph & Knowledge Packages
 **Goal**: 将原子知识按场景、标签、关系和权重组织成可动态召回、导航和推理的场景知识包。
@@ -167,7 +169,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Knowledge Foundation & Contracts | 5/5 | Complete | 2026-05-12 |
-| 2. Modeling Pipeline | 0/4 | Not started | - |
+| 2. Modeling Pipeline | 0/6 | Not started | - |
 | 3. Scenario Graph & Knowledge Packages | 0/4 | Not started | - |
 | 4. Conflict Governance & Review | 0/4 | Not started | - |
 | 5. Knowledge Q&A Service | 0/4 | Not started | - |
