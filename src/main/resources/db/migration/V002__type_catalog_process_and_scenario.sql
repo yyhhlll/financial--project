@@ -23,3 +23,17 @@ INSERT INTO knowledge_type_catalog (type_code, display_name_zh, description, cat
 ('PROCEDURE', '程序类', 'PPT V3 canonical phase-1 rule type', 'PPT_V3_PHASE1', DATE '2026-05-12', true),
 ('DISCLOSURE', '披露类', 'PPT V3 canonical phase-1 rule type', 'PPT_V3_PHASE1', DATE '2026-05-12', true),
 ('PENALTY', '处罚类', 'PPT V3 canonical phase-1 rule type', 'PPT_V3_PHASE1', DATE '2026-05-12', true);
+
+CREATE TABLE process_node (
+    node_id text PRIMARY KEY,
+    parent_id text REFERENCES process_node(node_id),
+    level text NOT NULL CHECK (level IN ('VALUE_CHAIN','BUSINESS_DOMAIN','SCENARIO_PROCESS','PROCESS_STAGE','PROCESS_STEP')),
+    stable_code text NOT NULL,
+    name_zh text NOT NULL,
+    sort_order int NOT NULL DEFAULT 0,
+    active boolean NOT NULL DEFAULT true,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(parent_id, stable_code),
+    CHECK ((parent_id IS NOT NULL) OR level = 'VALUE_CHAIN')
+);
