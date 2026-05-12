@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: bank-knowledge-foundation
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_knowledge
+    username: bank_knowledge
+    password: bank_knowledge
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
