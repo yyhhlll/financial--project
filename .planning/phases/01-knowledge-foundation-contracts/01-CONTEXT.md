@@ -44,6 +44,11 @@ This phase does **not** implement the full ingestion pipeline, NLP extraction, g
 - **D-18:** Modification authority should be bound to `legal_level`: level-1 regulatory/external knowledge requires compliance/head-office level approval; level-2 internal policy requires domain owner approval; level-3 operating execution knowledge can be maintained by authorized operations/domain roles with audit trail.
 - **D-19:** All future user-facing or system-facing conclusions must be traceable back to atom ID, source document, article/reference, legal level, original content, and version history. This traceability requirement starts in Phase 1 even though Q&A and rule execution are later phases.
 
+### Module-level execution and testing
+- **D-20:** During Phase 1 execution, treat each bounded module as an independently usable mini-project, not only as a piece of the final integrated application.
+- **D-21:** Each module must expose clear input/output behavior that can be exercised independently: source registry fixtures in and validated source records out; atom JSON/CSV rows in and validation results out; type-catalog inputs in and canonical/alias decisions out; process/scenario inputs in and hierarchy/anchor decisions out; governance inputs in and authorization/audit/traceability decisions out.
+- **D-22:** Every module must have focused tests that can run without relying on the whole phase flow. Integrated verification is still required, but it cannot replace standalone module contract tests.
+
 ### the agent's Discretion
 - Exact table/collection names, ORM/entity names, storage backend, ID prefix details, UI layout, validation library, and migration mechanics are left to research/planning as long as they preserve the contracts above.
 - Planner may choose whether Phase 1 delivers only backend/domain contracts or also a minimal admin surface, depending on the target stack and implementation cost.
@@ -93,6 +98,7 @@ This phase does **not** implement the full ingestion pipeline, NLP extraction, g
 ## Specific Ideas
 
 - User explicitly said data can be used from `/Users/yyhhl/Desktop/code/financial-ex/data`; downstream planning should treat it as available sample/seed data, not as a production dependency unless copied/imported deliberately.
+- User explicitly emphasized during execution that every module should be tested separately and treated as a standalone small project with independently usable input/output contracts, not only validated through the overall implementation.
 
 - Preserve the PPT language and conceptual model in the first implementation so downstream stakeholders can map system entities back to the source deck.
 - Treat `related_scenarios` as a strategic design decision, not a generic tag: it must point to level-3 scenario processes.

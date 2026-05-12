@@ -33,6 +33,23 @@ updated: 2026-05-11-after-plan-split
 - **Before `/gsd-verify-work`:** Full suite must be green, or missing environment gaps documented with fresh command output.
 - **Max feedback latency:** 3 minutes for quick suite; 10 minutes for full suite.
 
+## Standalone Module Test Standard
+
+User execution constraint: each Phase 1 module is a standalone mini-project standard with its own input/output contract. Integrated phase tests are not sufficient.
+
+Required module-level checks:
+
+| Module | Standalone input | Standalone output/behavior | Required focused tests |
+|--------|------------------|----------------------------|------------------------|
+| Source registry | Source fixture JSON/record | Validated source identity, provenance, authority, version/effective metadata | `KnowledgeSourceContractTest` |
+| Atom core | 17-field JSON/CSV-derived record | Accepted canonical atom or explicit validation errors/review reason | `KnowledgeAtomCoreValidationTest` |
+| Type catalog | Canonical type + alias/subtype request | Seven seeded canonical types; aliases resolve without mutating core type | `KnowledgeTypeCatalogTest` |
+| Process hierarchy | Value-chain/domain/scenario/stage/step records | Valid level transitions and reusable hierarchy node decisions | `ProcessHierarchyContractTest` |
+| Scenario tags | Scenario-tag request with process node reference | Accepted only for level-3 scenario process anchors | `ScenarioTagAnchorTest` |
+| Traceability/governance | Atom/source/version/role/action inputs | Read-model trace fields, legal-level write decision, audit attribution | `TraceabilityContractTest`, `LegalLevelAuthorizationPolicyTest`, `AuditAttributionContractTest` |
+
+Executors must not claim a plan complete unless the relevant focused test exists and either passes when Java is available or has a fresh runtime-gated environment gap recorded.
+
 ---
 
 ## Runtime-Gated Test Rule
