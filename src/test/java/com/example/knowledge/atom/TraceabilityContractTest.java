@@ -20,7 +20,7 @@ class TraceabilityContractTest {
         KnowledgeAtomCore atom = atom();
         KnowledgeSource source = new KnowledgeSource("SRC-1", SourceType.REGULATION, "银发〔2016〕261号", "2016", LocalDate.of(2016, 12, 1), LegalLevel.LEVEL_1_REGULATORY, "运营管理部", true, true, Instant.now());
         KnowledgeAtomVersion version = new KnowledgeAtomVersion(atom.atomId(), 1, KnowledgeAtomVersion.Status.ACTIVE, source.sourceId(), "tester", Instant.now(), "initial import", null);
-        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(KnowledgeAtomVersionRepository.inMemory(), Set.of("SCN-OPEN").::contains);
+        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(KnowledgeAtomVersionRepository.inMemory(), Set.of("SCN-OPEN")::contains);
 
         KnowledgeAtomReadModel readModel = service.project(atom, source, version, Map.of("atom_id", atom.atomId()), List.of("SCN-OPEN"));
 
@@ -38,7 +38,7 @@ class TraceabilityContractTest {
     @Test
     void materialUpdateCreatesNextVersionWithoutOverwritingAtomIdentity() {
         KnowledgeAtomVersionRepository repository = KnowledgeAtomVersionRepository.inMemory();
-        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(repository, Set.of("SCN-OPEN").::contains);
+        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(repository, Set.of("SCN-OPEN")::contains);
 
         KnowledgeAtomVersion v1 = service.createNextVersion("A-1", "SRC-1", "tester", "initial import");
         KnowledgeAtomVersion v2 = service.createNextVersion("A-1", "SRC-1", "tester", "material correction");
@@ -51,7 +51,7 @@ class TraceabilityContractTest {
 
     @Test
     void relatedScenarioIdsMustResolveToExistingScenarioTags() {
-        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(KnowledgeAtomVersionRepository.inMemory(), Set.of("SCN-OPEN").::contains);
+        KnowledgeAtomTraceabilityService service = new KnowledgeAtomTraceabilityService(KnowledgeAtomVersionRepository.inMemory(), Set.of("SCN-OPEN")::contains);
         assertThrows(IllegalArgumentException.class, () -> service.project(atom(), source(), new KnowledgeAtomVersion("A-1", 1, KnowledgeAtomVersion.Status.ACTIVE, "SRC-1", "tester", Instant.now(), "initial", null), Map.of("atom_id", "A-1"), List.of("MISSING")));
     }
 
